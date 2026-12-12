@@ -4,39 +4,65 @@
 #define max 100
 struct student
 {
-	float score;
 	int id;
-	char name[20];
+	float score;
+	char name;
 };
-struct scorelist
+struct idlist
 {
 	struct student data[max];
-		int length;
+    int length;
 };
-int addstudent(struct scorelist* l, int id, float score, const char* name)
+int findbyid(struct idlist* l, int id)
 {
-	if (l->length>=max)
+	int i;
+	for ( i = 0; i < l->length; i++)
 	{
-		return 0;
+		if (l->data[i].id==id)
+		{
+			return i;
+		}
 	}
-	l -> data[l->length].id = id;
-	strcpy(l->data[l->length].name, name);
-	l->data[l->length].score = score;
-	l->length++;
+	return -1;
+}
+int deletebyid(struct idlist* l, int id)
+{
+	int idx;
+	int j;
+	idx = findbyid(l, id);
+		if (idx==-1)
+		{
+			return 0;
+		}
+	for ( j = idx+1; j < l->length; j++)
+	{
+		l->data[j - 1] = l->data[j];
+
+	}
+	l->length--;
 	return 1;
 }
 int main()
 {
-	struct scorelist l;
+	struct idlist l;
 	int i;
-	l.length = 0;
-	addstudent(&l, 1001, 85.5, "张三");
-	addstudent(&l, 1002, 92.00, "李四");
-	addstudent(&l, 1003, 88.5, "王五");
+	l.length = 4;
+	l.data[0].id = 1001;
+	l.data[1].id = 1002;
+	l.data[2].id = 1003;
+	l.data[3].id = 1004;
+	printf("删除前：");
 	for ( i = 0; i < l.length; i++)
 	{
-		printf("%d %f %s\n", l.data[i].id, l.data[i].score, l.data[i].name);
+		printf("%d ", l.data[i].id);
 	}
-
+	printf("\n");
+	deletebyid(&l, 1002);
+	printf("删除后:");
+	for ( i = 0; i < l.length; i++)
+	{
+		printf("%d ", l.data[i].id);
+	}
+	printf("\n");
 	return 0;
 }
