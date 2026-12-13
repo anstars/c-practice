@@ -1,4 +1,4 @@
-#define _CRT_SECURE_NO_WARNINGS
+﻿#define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 #include<string.h>
 #define max 100
@@ -6,63 +6,52 @@ struct student
 {
 	int id;
 	float score;
-	char name;
+	char name[20];
 };
-struct idlist
+struct scorelist
 {
 	struct student data[max];
-    int length;
+	int length;
 };
-int findbyid(struct idlist* l, int id)
+int insret(struct scorelist* l, int i, int id, float score, const char* name)
 {
-	int i;
-	for ( i = 0; i < l->length; i++)
-	{
-		if (l->data[i].id==id)
-		{
-			return i;
-		}
-	}
-	return -1;
-}
-int deletebyid(struct idlist* l, int id)
-{
-	int idx;
 	int j;
-	idx = findbyid(l, id);
-		if (idx==-1)
-		{
-			return 0;
-		}
-	for ( j = idx+1; j < l->length; j++)
+	if (i<0||i>l->length)
 	{
-		l->data[j - 1] = l->data[j];
-
+		return 0;
 	}
-	l->length--;
+	if (l->length>=max)
+	{
+		return 0;
+	}
+	for ( j = l->length-1; j >=i; j--)
+	{
+		l->data[j + 1] = l->data[j];
+	}
+	l->data[i].id = id;
+	l->data[i].score = score;
+	strcpy(l->data[i].name, name);
+	l->length++;
 	return 1;
 }
 int main()
 {
-	struct idlist l;
+	struct scorelist l;
 	int i;
-	l.length = 4;
-	l.data[0].id = 1001;
-	l.data[1].id = 1002;
-	l.data[2].id = 1003;
-	l.data[3].id = 1004;
-	printf("ɾ��ǰ��");
+	l.length = 3;
+	l.data[0].id = 1001, l.data[0].score = 87.4, strcpy(l.data[0].name, "张三");
+	l.data[1].id = 1002, l.data[1].score = 78.8, strcpy(l.data[1].name, "李四");
+	l.data[2].id = 1003, l.data[2].score = 89.2, strcpy(l.data[2].name, "王五");
+	printf("插入前：");
 	for ( i = 0; i < l.length; i++)
 	{
 		printf("%d ", l.data[i].id);
 	}
-	printf("\n");
-	deletebyid(&l, 1002);
-	printf("ɾ����:");
+	insret(&l, 1,1004, 78.2, "赵六");
+	printf("插入后:");
 	for ( i = 0; i < l.length; i++)
 	{
 		printf("%d ", l.data[i].id);
 	}
-	printf("\n");
 	return 0;
 }
