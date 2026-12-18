@@ -23,7 +23,7 @@ void printlist(struct node* head)
 	struct node* p = head;
 	while (p != NULL)
 	{
-		printf("%d", p->data);
+		printf("%d ", p->data);
 		p = p->next;
 	}
 	printf("\n");
@@ -38,6 +38,23 @@ void freelist(struct node* head)
 		p = next;
 	}
 }
+void insertafter(struct node* after, int data)
+{
+	struct node* newnode = createnode(data);
+	newnode->next = after->next;
+	after->next = newnode;
+}
+void deleteafter(struct node* after)
+{
+	struct node* delet = after->next;
+	if (delet == NULL)
+	{
+		return;
+	}
+	after->next = delet->next;
+	free(delet);
+	
+}
 int main()
 {
 	struct node* a = createnode(1001);
@@ -46,6 +63,11 @@ int main()
 	a->next = b;
 	b->next = c;
 	printlist(a);
+	insertafter(b, 1004);
+	printlist(a);
+	deleteafter(b);
+	printlist(a);
 	freelist(a);
 	return 0;
+
 }
